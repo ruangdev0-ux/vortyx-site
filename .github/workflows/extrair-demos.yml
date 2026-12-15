@@ -1,0 +1,23 @@
+name: Extrair demos temporario
+on:
+  push:
+    branches: [publicar-demos-2026-12-15]
+permissions:
+  contents: write
+jobs:
+  inspecionar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Listar e inspecionar zip
+        run: |
+          set -e
+          unzip -l vortyx-demos-adaptadas.zip
+          mkdir -p /tmp/demos
+          unzip -o -q vortyx-demos-adaptadas.zip -d /tmp/demos
+          echo "=== ARVORE ==="
+          find /tmp/demos -type f | sort
+          echo "=== READMES ==="
+          find /tmp/demos -iname "README*" -type f -exec echo "--- {}" \; -exec cat {} \;
+          echo "=== TITULOS ==="
+          grep -R -i -h "<title>" /tmp/demos --include="*.html" || true

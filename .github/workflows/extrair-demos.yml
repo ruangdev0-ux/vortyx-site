@@ -101,9 +101,9 @@ jobs:
           s = p.read_text(encoding="utf-8")
           assert 'slug: "construtora"' not in s
           s = s.replace("as 20 demonstrações", "as 24 demonstrações")
-          marcador = "  demos: [\n"
-          assert marcador in s
-          s = s.replace(marcador, marcador + entradas, 1)
+          s, n = re.subn(r"(demos:\s*\[\n)", lambda m: m.group(1) + entradas, s, count=1)
+          print("insercoes", n)
+          assert n == 1
           p.write_text(s, encoding="utf-8")
           for fp in ["index.html", "links/index.html", "README.md", "demonstracoes/index.html"]:
               q = pathlib.Path(fp)

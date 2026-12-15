@@ -5,34 +5,123 @@ on:
 permissions:
   contents: write
 jobs:
-  inspecionar:
+  publicar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Gerar relatorio de inspecao
+      - name: Publicar as 4 demonstracoes na branch
         run: |
           set -e
           mkdir -p /tmp/demos
           unzip -o -q vortyx-demos-adaptadas.zip -d /tmp/demos
           SRC=$(find /tmp/demos -maxdepth 2 -type d -name construtora | head -1 | xargs dirname)
-          echo "SRC=$SRC"
-          {
-            echo "# Inspecao das demos"
-            echo "SRC=$SRC"
-            echo "## Arvore"
-            find "$SRC" -type f | sort
-            echo "## Tamanhos"
-            du -ah "$SRC" | sort -h | tail -40
-            echo "## READMEs"
-            for f in $(find "$SRC" -iname "README*" -type f | sort); do echo "### $f"; cat "$f"; echo; done
-            echo "## Index de cada demo"
-            for d in construtora aplicativo clinica dashboard-leads; do echo "### $d/index.html"; cat "$SRC/$d/index.html" 2>/dev/null || echo "SEM index.html"; echo; done
-            echo "## Raiz do pacote"
-            ls -la "$SRC"
-            for f in "$SRC"/*.html; do if [ -f "$f" ]; then echo "### $f"; head -c 4000 "$f"; echo; fi; done
-          } > _inspecao-demos.md
+          export SRC
+          python3 - <<'PY'
+          import os, re, shutil, pathlib
+          src = pathlib.Path(os.environ["SRC"])
+          demos = ["construtora", "aplicativo", "clinica", "dashboard-leads"]
+          for d in demos:
+              assert (src / d / "index.html").exists(), d
+              dest = pathlib.Path("demonstracoes") / d
+              if dest.exists():
+                  shutil.rmtree(dest)
+              shutil.copytree(src / d, dest, ignore=shutil.ignore_patterns("README.md", "backup-v1", ".DS_Store"))
+              idx = dest / "index.html"
+              html = idx.read_text(encoding="utf-8")
+              if "noindex" not in html:
+                  meta = '    <meta name="robots" content="noindex">\n  </head>'
+                  html = html.replace("</head>", meta, 1)
+                  idx.write_text(html, encoding="utf-8")
+          covers = {
+              "construtora.jpg": "construtora.jpg",
+              "aplicativo.jpg": "aplicativo.jpg",
+              "clinica.jpg": "clinica.jpg",
+              "dashboard.jpg": "dashboard-leads.jpg",
+          }
+          for orig, novo in covers.items():
+              shutil.copyfile(src / "assets" / orig, pathlib.Path("images/demos") / novo)
+          for d in demos:
+              texto = ""
+              for p in (pathlib.Path("demonstracoes") / d).rglob("*"):
+                  if p.suffix in (".js", ".html", ".css"):
+                      texto += p.read_text(encoding="utf-8", errors="ignore")
+              baixo = texto.lower()
+              print(d, "ficticio:", "fict" in baixo, "devlabz:", "devlabz" in baixo)
+              assert "devlabz" not in baixo, d
+          entradas = '''    {
+              slug: "construtora",
+              cat: "sites",
+              name: "Horizonte Construtora",
+              segment: "Construção civil",
+              desc: "Site completo para construtora: obras em andamento e entregues, serviços, orçamento em etapas e contato pelo WhatsApp.",
+              path: "construtora/",
+              thumb: "construtora.jpg",
+              fx: "Interativo",
+              featured: false,
+              tags: ["Obras", "Orçamento", "WhatsApp"]
+            },
+            {
+              slug: "clinica",
+              cat: "sites",
+              name: "Clínica Vitta",
+              segment: "Clínica / Saúde",
+              desc: "Site de clínica com especialidades, equipe, convênios e agendamento online em etapas.",
+              path: "clinica/",
+              thumb: "clinica.jpg",
+              fx: "Interativo",
+              featured: false,
+              tags: ["Agendamento", "Especialidades", "Convênios"]
+            },
+            {
+              slug: "aplicativo",
+              cat: "saas",
+              name: "Move+ — Aplicativo",
+              segment: "Aplicativo demonstrativo",
+              desc: "Aplicativo de academia em tela de celular: treinos, aulas, check-in, evolução e desafios.",
+              path: "aplicativo/",
+              thumb: "aplicativo.jpg",
+              fx: "Interativo",
+              featured: false,
+              tags: ["Treinos", "Check-in", "Evolução"]
+            },
+            {
+              slug: "dashboard-leads",
+              cat: "solucoes-web",
+              name: "Vortyx Leads — Dashboard",
+              segment: "Comercial / Leads",
+              desc: "Painel comercial com funil de leads, origem das conversas, campanhas, tarefas e relatórios.",
+              path: "dashboard-leads/",
+              thumb: "dashboard-leads.jpg",
+              fx: "Interativo",
+              featured: false,
+              tags: ["Funil", "Campanhas", "Relatórios"]
+            },
+          '''
+          p = pathlib.Path("js/demos.js")
+          s = p.read_text(encoding="utf-8")
+          assert 'slug: "construtora"' not in s
+          s = s.replace("as 20 demonstrações", "as 24 demonstrações")
+          marcador = "  demos: [\n"
+          assert marcador in s
+          s = s.replace(marcador, marcador + entradas, 1)
+          p.write_text(s, encoding="utf-8")
+          for fp in ["index.html", "links/index.html", "README.md", "demonstracoes/index.html"]:
+              q = pathlib.Path(fp)
+              t = q.read_text(encoding="utf-8")
+              t2 = t.replace("20 demonstrações", "24 demonstrações")
+              t2 = t2.replace("20 demos", "24 demos")
+              t2 = re.sub(r'(id="statDemos">)20(<)', r"\g<1>24\g<2>", t2)
+              t2 = re.sub(r"demos\.js\?v=[^\"']+", "demos.js?v=20261215", t2)
+              if t2 != t:
+                  q.write_text(t2, encoding="utf-8")
+                  print("atualizado", fp)
+          print("OK")
+          PY
+          rm -f vortyx-demos-adaptadas.zip _inspecao-demos.md
+          rm -f .github/workflows/extrair-demos.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _inspecao-demos.md
-          git commit -m "Temporario: relatorio de inspecao das demos" || echo "sem mudancas"
+          git add -A
+          git status --short
+          git commit -m "Publica 4 novas demonstrações: construtora, aplicativo, clínica e dashboard de leads"
           git push

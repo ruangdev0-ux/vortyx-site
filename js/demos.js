@@ -21,6 +21,22 @@ const DEMO_CATS = [
 ];
 
 const DEMOS = [
+  { id: "construtora", cat: "sites", title: "Horizonte Construtora", segment: "Construção civil",
+    path: "construtora/", thumb: "construtora.jpg", fx: "Interativo",
+    desc: "Site completo para construtora: obras em andamento e entregues, serviços, orçamento em etapas e contato pelo WhatsApp.",
+    tags: ["Obras", "Orçamento", "WhatsApp"] },
+  { id: "clinica", cat: "sites", title: "Clínica Vitta", segment: "Clínica / Saúde",
+    path: "clinica/", thumb: "clinica.jpg", fx: "Interativo",
+    desc: "Site de clínica com especialidades, equipe, convênios e agendamento online em etapas.",
+    tags: ["Agendamento", "Especialidades", "Convênios"] },
+  { id: "aplicativo", cat: "saas", title: "Move+ — Aplicativo", segment: "Aplicativo demonstrativo",
+    path: "aplicativo/", thumb: "aplicativo.jpg", fx: "Interativo",
+    desc: "Aplicativo de academia em tela de celular: treinos, aulas, check-in, evolução e desafios.",
+    tags: ["Treinos", "Check-in", "Evolução"] },
+  { id: "dashboard-leads", cat: "solucoes-web", title: "Vortyx Leads — Dashboard", segment: "Comercial / Leads",
+    path: "dashboard-leads/", thumb: "dashboard-leads.jpg", fx: "Interativo",
+    desc: "Painel comercial com funil de leads, origem das conversas, campanhas, tarefas e relatórios.",
+    tags: ["Funil", "Campanhas", "Relatórios"] },
   /* ---------- Sites ---------- */
   {id:"barbearia", cat:"sites", title:"Barbearia Navalha Norte", segment:"Barbearia", path:"sites/barbearia/", thumb:"barbearia.webp", fx:"3D",
    desc:"Visual escuro e premium, serviços com preços, equipe, galeria, horários e agendamento simulado.", tags:["Agendamento","Galeria","3D no topo"]},

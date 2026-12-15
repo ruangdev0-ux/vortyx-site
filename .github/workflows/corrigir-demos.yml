@@ -1,0 +1,47 @@
+name: Corrigir demos temporario
+on:
+  push:
+    branches: [publicar-demos-2026-12-15]
+permissions:
+  contents: write
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corrigir cards e remover backup
+        run: |
+          set -e
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("js/demos.js")
+          s = p.read_text(encoding="utf-8")
+          trocas = [
+              ("Horizonte Construtora", "Residencial Mirante"),
+              ("Site completo para construtora: obras em andamento e entregues, serviços, orçamento em etapas e contato pelo WhatsApp.", "Site de empreendimento residencial: apresentação, imagens, diferenciais e contato."),
+              ('tags: ["Obras", "Orçamento", "WhatsApp"]', 'tags: ["Empreendimento", "Imagens", "Contato"]'),
+              ("Clínica Vitta", "Lume Odontologia"),
+              ('segment: "Clínica / Saúde"', 'segment: "Clínica / Odontologia"'),
+              ("Site de clínica com especialidades, equipe, convênios e agendamento online em etapas.", "Site de clínica odontológica com tratamentos, equipe e agendamento online."),
+              ('tags: ["Agendamento", "Especialidades", "Convênios"]', 'tags: ["Tratamentos", "Equipe", "Agendamento"]'),
+              ("Move+ — Aplicativo", "Agenda Vortyx"),
+              ("Aplicativo de academia em tela de celular: treinos, aulas, check-in, evolução e desafios.", "Aplicativo demonstrativo de atendimento, agenda e follow-up para empresas."),
+              ('tags: ["Treinos", "Check-in", "Evolução"]', 'tags: ["Atendimento", "Agenda", "Follow-up"]'),
+              ("Vortyx Leads — Dashboard", "Painel de Leads Vortyx"),
+              ("Painel comercial com funil de leads, origem das conversas, campanhas, tarefas e relatórios.", "Painel demonstrativo de funil, conversas e follow-up de leads."),
+              ('tags: ["Funil", "Campanhas", "Relatórios"]', 'tags: ["Funil", "Conversas", "Follow-up"]'),
+          ]
+          for velho, novo in trocas:
+              assert velho in s, velho
+              s = s.replace(velho, novo, 1)
+          p.write_text(s, encoding="utf-8")
+          print("cards corrigidos")
+          PY
+          rm -rf demonstracoes/dashboard-leads/backup-v1-2026-12-15
+          rm -f .github/workflows/corrigir-demos.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Corrige cards das novas demonstrações e remove backup interno"
+          git push

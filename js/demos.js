@@ -21,6 +21,22 @@ const DEMO_CATS = [
 ];
 
 const DEMOS = [
+  { id: "construtora", cat: "sites", title: "Residencial Mirante", segment: "Construção civil",
+    path: "construtora/", thumb: "construtora.jpg", fx: "Interativo",
+    desc: "Site de empreendimento residencial: apresentação, imagens, diferenciais e contato.",
+    tags: ["Empreendimento", "Imagens", "Contato"] },
+  { id: "clinica", cat: "sites", title: "Lume Odontologia", segment: "Clínica / Odontologia",
+    path: "clinica/", thumb: "clinica.jpg", fx: "Interativo",
+    desc: "Site de clínica odontológica com tratamentos, equipe e agendamento online.",
+    tags: ["Tratamentos", "Equipe", "Agendamento"] },
+  { id: "aplicativo", cat: "saas", title: "Agenda Vortyx", segment: "Aplicativo demonstrativo",
+    path: "aplicativo/", thumb: "aplicativo.jpg", fx: "Interativo",
+    desc: "Aplicativo demonstrativo de atendimento, agenda e follow-up para empresas.",
+    tags: ["Atendimento", "Agenda", "Follow-up"] },
+  { id: "dashboard-leads", cat: "solucoes-web", title: "Painel de Leads Vortyx", segment: "Comercial / Leads",
+    path: "dashboard-leads/", thumb: "dashboard-leads.jpg", fx: "Interativo",
+    desc: "Painel demonstrativo de funil, conversas e follow-up de leads.",
+    tags: ["Funil", "Conversas", "Follow-up"] },
   /* ---------- Sites ---------- */
   {id:"barbearia", cat:"sites", title:"Barbearia Navalha Norte", segment:"Barbearia", path:"sites/barbearia/", thumb:"barbearia.webp", fx:"3D",
    desc:"Visual escuro e premium, serviços com preços, equipe, galeria, horários e agendamento simulado.", tags:["Agendamento","Galeria","3D no topo"]},

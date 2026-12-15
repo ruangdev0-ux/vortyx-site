@@ -1,0 +1,35 @@
+name: Teste clinica temporario
+on:
+  push:
+    branches: [corrigir-clinica-kit]
+permissions:
+  contents: write
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar clinica em Chrome headless
+        run: |
+          python3 -m http.server 8000 &
+          sleep 2
+          which google-chrome chromium chromium-browser || true
+          google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=8000 --enable-logging=stderr --v=0 --dump-dom http://localhost:8000/demonstracoes/clinica/ > /tmp/dom.html 2> /tmp/console.log || true
+          echo "=== CONSOLE ==="
+          grep -i -E "error|failed|uncaught|console" /tmp/console.log | head -50 || true
+          echo "=== DOM bytes ==="
+          wc -c /tmp/dom.html
+          head -c 3000 /tmp/dom.html
+          echo
+          echo "=== DOM clinica producao ==="
+          google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=8000 --enable-logging=stderr --v=0 --dump-dom https://somosvortyx.com.br/demonstracoes/clinica/ > /tmp/dom2.html 2> /tmp/console2.log || true
+          grep -i -E "error|failed|uncaught|console" /tmp/console2.log | head -50 || true
+          wc -c /tmp/dom2.html
+          head -c 3000 /tmp/dom2.html
+          echo
+          rm -f .github/workflows/teste-clinica.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Temporário: remove teste headless da clínica" || echo "sem mudancas"
+          git push

@@ -1,0 +1,50 @@
+name: Substituir construtora temporario
+on:
+  push:
+    branches: [construtora-interacoes]
+permissions:
+  contents: write
+jobs:
+  substituir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Substituir construtora e testar renderizacao
+        run: |
+          set -e
+          mkdir -p /tmp/construtora-nova
+          unzip -o -q construtora-interacoes.zip -d /tmp/construtora-nova
+          find /tmp/construtora-nova -type f | sort
+          SRC=$(find /tmp/construtora-nova -type d -name construtora | head -1)
+          if [ -z "$SRC" ]; then SRC=$(find /tmp/construtora-nova -maxdepth 2 -name index.html | head -1 | xargs dirname); fi
+          echo "SRC=$SRC"
+          test -f "$SRC/index.html"
+          rm -rf demonstracoes/construtora
+          mkdir -p demonstracoes/construtora
+          cp -R "$SRC"/. demonstracoes/construtora/
+          rm -f demonstracoes/construtora/README.md
+          python3 - <<'PY'
+          import pathlib
+          idx = pathlib.Path("demonstracoes/construtora/index.html")
+          html = idx.read_text(encoding="utf-8")
+          if "noindex" not in html:
+              meta = '    <meta name="robots" content="noindex">\n  </head>'
+              html = html.replace("</head>", meta, 1)
+              idx.write_text(html, encoding="utf-8")
+          print("noindex ok")
+          PY
+          python3 -m http.server 8000 &
+          sleep 2
+          google-chrome --headless=new --no-sandbox --disable-gpu --window-size=900,900 --virtual-time-budget=8000 --enable-logging=stderr --v=0 --dump-dom http://localhost:8000/demonstracoes/construtora/ > /tmp/dom.html 2> /tmp/console.log || true
+          grep -i "CONSOLE" /tmp/console.log || true
+          wc -c /tmp/dom.html
+          grep -q "Mirante" /tmp/dom.html
+          if grep -qi "Uncaught" /tmp/console.log; then echo "ERRO DE CONSOLE"; exit 1; fi
+          echo "construtora renderizou sem erros"
+          rm -f construtora-interacoes.zip .github/workflows/substituir-construtora.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Construtora com interações: fachada por andar, apartamento e maquete girável"
+          git push

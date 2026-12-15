@@ -48,60 +48,28 @@ jobs:
               baixo = texto.lower()
               print(d, "ficticio:", "fict" in baixo, "devlabz:", "devlabz" in baixo)
               assert "devlabz" not in baixo, d
-          entradas = '''    {
-              slug: "construtora",
-              cat: "sites",
-              name: "Horizonte Construtora",
-              segment: "Construção civil",
-              desc: "Site completo para construtora: obras em andamento e entregues, serviços, orçamento em etapas e contato pelo WhatsApp.",
-              path: "construtora/",
-              thumb: "construtora.jpg",
-              fx: "Interativo",
-              featured: false,
-              tags: ["Obras", "Orçamento", "WhatsApp"]
-            },
-            {
-              slug: "clinica",
-              cat: "sites",
-              name: "Clínica Vitta",
-              segment: "Clínica / Saúde",
-              desc: "Site de clínica com especialidades, equipe, convênios e agendamento online em etapas.",
-              path: "clinica/",
-              thumb: "clinica.jpg",
-              fx: "Interativo",
-              featured: false,
-              tags: ["Agendamento", "Especialidades", "Convênios"]
-            },
-            {
-              slug: "aplicativo",
-              cat: "saas",
-              name: "Move+ — Aplicativo",
-              segment: "Aplicativo demonstrativo",
-              desc: "Aplicativo de academia em tela de celular: treinos, aulas, check-in, evolução e desafios.",
-              path: "aplicativo/",
-              thumb: "aplicativo.jpg",
-              fx: "Interativo",
-              featured: false,
-              tags: ["Treinos", "Check-in", "Evolução"]
-            },
-            {
-              slug: "dashboard-leads",
-              cat: "solucoes-web",
-              name: "Vortyx Leads — Dashboard",
-              segment: "Comercial / Leads",
-              desc: "Painel comercial com funil de leads, origem das conversas, campanhas, tarefas e relatórios.",
-              path: "dashboard-leads/",
-              thumb: "dashboard-leads.jpg",
-              fx: "Interativo",
-              featured: false,
-              tags: ["Funil", "Campanhas", "Relatórios"]
-            },
-          '''
+          entradas = (
+              '  { id: "construtora", cat: "sites", title: "Horizonte Construtora", segment: "Construção civil",\n'
+              '    path: "construtora/", thumb: "construtora.jpg", fx: "Interativo",\n'
+              '    desc: "Site completo para construtora: obras em andamento e entregues, serviços, orçamento em etapas e contato pelo WhatsApp.",\n'
+              '    tags: ["Obras", "Orçamento", "WhatsApp"] },\n'
+              '  { id: "clinica", cat: "sites", title: "Clínica Vitta", segment: "Clínica / Saúde",\n'
+              '    path: "clinica/", thumb: "clinica.jpg", fx: "Interativo",\n'
+              '    desc: "Site de clínica com especialidades, equipe, convênios e agendamento online em etapas.",\n'
+              '    tags: ["Agendamento", "Especialidades", "Convênios"] },\n'
+              '  { id: "aplicativo", cat: "saas", title: "Move+ — Aplicativo", segment: "Aplicativo demonstrativo",\n'
+              '    path: "aplicativo/", thumb: "aplicativo.jpg", fx: "Interativo",\n'
+              '    desc: "Aplicativo de academia em tela de celular: treinos, aulas, check-in, evolução e desafios.",\n'
+              '    tags: ["Treinos", "Check-in", "Evolução"] },\n'
+              '  { id: "dashboard-leads", cat: "solucoes-web", title: "Vortyx Leads — Dashboard", segment: "Comercial / Leads",\n'
+              '    path: "dashboard-leads/", thumb: "dashboard-leads.jpg", fx: "Interativo",\n'
+              '    desc: "Painel comercial com funil de leads, origem das conversas, campanhas, tarefas e relatórios.",\n'
+              '    tags: ["Funil", "Campanhas", "Relatórios"] },\n'
+          )
           p = pathlib.Path("js/demos.js")
           s = p.read_text(encoding="utf-8")
-          assert 'slug: "construtora"' not in s
-          s = s.replace("as 20 demonstrações", "as 24 demonstrações")
-          s, n = re.subn(r"(demos:\s*\[\n)", lambda m: m.group(1) + entradas, s, count=1)
+          assert 'id: "construtora"' not in s
+          s, n = re.subn(r"(const DEMOS = \[\n)", lambda m: m.group(1) + entradas, s, count=1)
           print("insercoes", n)
           assert n == 1
           p.write_text(s, encoding="utf-8")

@@ -9,15 +9,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Listar e inspecionar zip
+      - name: Gerar relatorio de inspecao
         run: |
           set -e
-          unzip -l vortyx-demos-adaptadas.zip
           mkdir -p /tmp/demos
           unzip -o -q vortyx-demos-adaptadas.zip -d /tmp/demos
-          echo "=== ARVORE ==="
-          find /tmp/demos -type f | sort
-          echo "=== READMES ==="
-          find /tmp/demos -iname "README*" -type f -exec echo "--- {}" \; -exec cat {} \;
-          echo "=== TITULOS ==="
-          grep -R -i -h "<title>" /tmp/demos --include="*.html" || true
+          SRC=$(find /tmp/demos -maxdepth 2 -type d -name construtora | head -1 | xargs dirname)
+          echo "SRC=$SRC"
+          {
+            echo "# Inspecao das demos"
+            echo "SRC=$SRC"
+            echo "## Arvore"
+            find "$SRC" -type f | sort
+            echo "## Tamanhos"
+            du -ah "$SRC" | sort -h | tail -40
+            echo "## READMEs"
+            for f in $(find "$SRC" -iname "README*" -type f | sort); do echo "### $f"; cat "$f"; echo; done
+            echo "## Index de cada demo"
+            for d in construtora aplicativo clinica dashboard-leads; do echo "### $d/index.html"; cat "$SRC/$d/index.html" 2>/dev/null || echo "SEM index.html"; echo; done
+            echo "## Raiz do pacote"
+            ls -la "$SRC"
+            for f in "$SRC"/*.html; do if [ -f "$f" ]; then echo "### $f"; head -c 4000 "$f"; echo; fi; done
+          } > _inspecao-demos.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _inspecao-demos.md
+          git commit -m "Temporario: relatorio de inspecao das demos" || echo "sem mudancas"
+          git push

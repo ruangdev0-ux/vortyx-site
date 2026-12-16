@@ -58,16 +58,16 @@
     {id:'b1',c:'burgers',n:'Brasa Bacon',d:'Blend de 150 g, queijo derretido, bacon crocante e pão brioche com gergelim preto.',p:38,img:'bacon',feat:1,tag:'Assinatura da casa',alt:'Hambúrguer com bacon crocante e queijo derretido em pão brioche com gergelim preto.'},
     {id:'b2',c:'burgers',n:'Smash Duplo',d:'Dois smash prensados na chapa, cheddar duplo, picles e molho da casa no brioche selado.',p:36,img:'duplo',feat:1,alt:'Hambúrguer com dois smash, cheddar derretido, picles e molho alaranjado.'},
     {id:'b3',c:'burgers',n:'Miolo Clássico',d:'Dois blends, cheddar, picles, cebola, maionese da casa e ketchup.',p:42,img:'classico',feat:1,alt:'Hambúrguer alto com dois blends, cheddar, picles, cebola e maionese.'},
-    {id:'b4',c:'burgers',n:'Verde Brasa',d:'Burger de grão-de-bico, rúcula, tomate e queijo branco.',p:34,tag:'Vegetariano'},
-    {id:'b5',c:'burgers',n:'Kids',d:'Blend de 90 g com queijo, em pão menor.',p:24},
+    {id:'b4',c:'burgers',n:'Verde Brasa',img:'classico',alt:'Burger vegetal no pão brioche com folhas e molho verde',d:'Burger de grão-de-bico, rúcula, tomate e queijo branco.',p:34,tag:'Vegetariano'},
+    {id:'b5',c:'burgers',n:'Kids',img:'duplo',alt:'Burger kids com queijo derretido no pão brioche',d:'Blend de 90 g com queijo, em pão menor.',p:24},
     {id:'a1',c:'acomp',n:'Fritas da casa',d:'Batata cortada na hora, com sal de ervas.',p:16,img:'fritas'},
-    {id:'a2',c:'acomp',n:'Onion rings',d:'Anéis de cebola empanados, com molho barbecue.',p:19},
-    {id:'a3',c:'acomp',n:'Fritas cheddar e bacon',d:'Fritas com cheddar cremoso, bacon e cebolinha. Para dividir.',p:26},
+    {id:'a2',c:'acomp',n:'Onion rings',img:'fritas',alt:'Anéis de cebola empanados e crocantes em cestinha',d:'Anéis de cebola empanados, com molho barbecue.',p:19},
+    {id:'a3',c:'acomp',n:'Fritas cheddar e bacon',img:'fritas',alt:'Fritas com cheddar derretido e bacon crocante',d:'Fritas com cheddar cremoso, bacon e cebolinha. Para dividir.',p:26},
     {id:'d1',c:'bebidas',n:'Refrigerante',d:'Copo de 400 ml com gelo, vários sabores.',p:7,img:'refri'},
-    {id:'d2',c:'bebidas',n:'Limonada da casa',d:'Limão, hortelã e gengibre. 400 ml.',p:12},
-    {id:'d3',c:'bebidas',n:'Chá gelado',d:'Pêssego ou limão. 400 ml.',p:10},
+    {id:'d2',c:'bebidas',n:'Limonada da casa',img:'refri',alt:'Copo de limonada gelada com gelo e hortelã',d:'Limão, hortelã e gengibre. 400 ml.',p:12},
+    {id:'d3',c:'bebidas',n:'Chá gelado',img:'refri',alt:'Copo de chá gelado com gelo e limão',d:'Pêssego ou limão. 400 ml.',p:10},
     {id:'s1',c:'sobremesas',n:'Milkshake de chocolate',d:'Chantilly, calda de chocolate e cacau. 400 ml.',p:21,img:'shake'},
-    {id:'s2',c:'sobremesas',n:'Brownie com sorvete',d:'Brownie quente, sorvete de creme e calda de chocolate.',p:18}
+    {id:'s2',c:'sobremesas',n:'Brownie com sorvete',img:'shake',alt:'Brownie quente com sorvete e calda de chocolate',d:'Brownie quente, sorvete de creme e calda de chocolate.',p:18}
   ];
   const COMBOS=[
     {id:'c1',n:'Combo Smash',d:'Smash Duplo, fritas da casa e refrigerante.',p:49,sep:59,img:'combo'},
@@ -233,7 +233,7 @@ estilo2.textContent='.bm-modo-seletor{position:fixed;top:52px;left:50%;transform
 d.head.appendChild(estilo2);
 const emPainel=params2.has('painel')||params2.has('admin')||location.hash==='#painel'||location.hash==='#admin';
 if(!emPainel){const seletor=d.createElement('nav');seletor.className='bm-modo-seletor';seletor.setAttribute('aria-label','Modo da demonstração');seletor.innerHTML='<a href="?modo=delivery" class="'+(ehEstab?'':'ativo')+'">Delivery</a><a href="?mesa=05" class="'+(ehEstab?'ativo':'')+'">Estabelecimento</a>';d.body.appendChild(seletor)}
-function fotoItem(it){return IMG+(it.img||'hero')+'.webp'}
+function fotoItem(it){return IMG+(it.img||'bacon')+'.webp'}
 function totalComanda(){return Object.entries(cart).reduce(function(s,par){const it=find(par[0]);return s+(it?it.p*par[1]:0)},0)}
 function qtdComanda(){return Object.values(cart).reduce(function(s,n){return s+n},0)}
 function atualizarComandaBtn(){d.querySelectorAll('[data-abrir-comanda]').forEach(function(b){b.textContent='Comanda • '+qtdComanda()+' itens • '+K.brl(totalComanda())})}

@@ -87,7 +87,7 @@
   let cart=K.store('brasa-cart-v4',{}),custom=K.store('brasa-custom-v4',{}),mode=(new URLSearchParams(location.search).get('mesa')?'mesa':'entrega'),MESA=(new URLSearchParams(location.search).get('mesa')||'').replace(/[^0-9]/g,'').slice(0,3);
   const find=id=>ITEMS.find(i=>i.id===id)||COMBOS.find(i=>i.id===id)||custom[id];
   Object.keys(cart).forEach(id=>{if(!find(id))delete cart[id]});
-  const thumb=it=>it.img?`<img src="${fotoItem(it)}" alt="" width="64" height="48" loading="lazy">`:`<span class="bm-ph-x" aria-hidden="true">${it.n.charAt(0)}</span>`;
+  const fotoItem=it=>{var f=it.img||'bacon';return f.indexOf('http')===0?f:IMG+f+'.webp'};const thumb=it=>it.img?`<img src="${fotoItem(it)}" alt="" width="64" height="48" loading="lazy">`:`<span class="bm-ph-x" aria-hidden="true">${it.n.charAt(0)}</span>`;
 
   /* ---------- status / horários ---------- */
   const now=new Date(),w=now.getDay(),h=HOURS[w],hr=now.getHours()+now.getMinutes()/60,open=!!h&&hr>=h[0]&&hr<h[1];

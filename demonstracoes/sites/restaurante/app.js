@@ -58,21 +58,21 @@
     {id:'b1',c:'burgers',n:'Brasa Bacon',d:'Blend de 150 g, queijo derretido, bacon crocante e pão brioche com gergelim preto.',p:38,img:'bacon',feat:1,tag:'Assinatura da casa',alt:'Hambúrguer com bacon crocante e queijo derretido em pão brioche com gergelim preto.'},
     {id:'b2',c:'burgers',n:'Smash Duplo',d:'Dois smash prensados na chapa, cheddar duplo, picles e molho da casa no brioche selado.',p:36,img:'duplo',feat:1,alt:'Hambúrguer com dois smash, cheddar derretido, picles e molho alaranjado.'},
     {id:'b3',c:'burgers',n:'Miolo Clássico',d:'Dois blends, cheddar, picles, cebola, maionese da casa e ketchup.',p:42,img:'classico',feat:1,alt:'Hambúrguer alto com dois blends, cheddar, picles, cebola e maionese.'},
-    {id:'b4',c:'burgers',n:'Verde Brasa',img:'classico',alt:'Burger vegetal no pão brioche com folhas e molho verde',d:'Burger de grão-de-bico, rúcula, tomate e queijo branco.',p:34,tag:'Vegetariano'},
-    {id:'b5',c:'burgers',n:'Kids',img:'duplo',alt:'Burger kids com queijo derretido no pão brioche',d:'Blend de 90 g com queijo, em pão menor.',p:24},
+    {id:'b4',c:'burgers',n:'Verde Brasa',img:'https://images.pexels.com/photos/28636771/pexels-photo-28636771/free-photo-of-gourmet-veggie-burger-with-cheese-and-lettuce.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Burger vegetal no pão brioche com folhas e molho verde',d:'Burger de grão-de-bico, rúcula, tomate e queijo branco.',p:34,tag:'Vegetariano'},
+    {id:'b5',c:'burgers',n:'Kids',img:'https://images.pexels.com/photos/41417462/pexels-photo-41417462/free-photo-of-delicious-veggie-burger-on-cutting-board.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Burger kids com queijo derretido no pão brioche',d:'Blend de 90 g com queijo, em pão menor.',p:24},
     {id:'a1',c:'acomp',n:'Fritas da casa',d:'Batata cortada na hora, com sal de ervas.',p:16,img:'fritas'},
-    {id:'a2',c:'acomp',n:'Onion rings',img:'fritas',alt:'Anéis de cebola empanados e crocantes em cestinha',d:'Anéis de cebola empanados, com molho barbecue.',p:19},
-    {id:'a3',c:'acomp',n:'Fritas cheddar e bacon',img:'fritas',alt:'Fritas com cheddar derretido e bacon crocante',d:'Fritas com cheddar cremoso, bacon e cebolinha. Para dividir.',p:26},
+    {id:'a2',c:'acomp',n:'Onion rings',img:'https://images.pexels.com/photos/17600151/pexels-photo-17600151/free-photo-of-a-basket-with-onion-rings-and-lemon-wedges.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Anéis de cebola empanados e crocantes em cestinha',d:'Anéis de cebola empanados, com molho barbecue.',p:19},
+    {id:'a3',c:'acomp',n:'Fritas cheddar e bacon',img:'https://images.pexels.com/photos/20535803/pexels-photo-20535803/free-photo-of-french-fries-with-meat-cheese-and-herbs.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Fritas com cheddar derretido e bacon crocante',d:'Fritas com cheddar cremoso, bacon e cebolinha. Para dividir.',p:26},
     {id:'d1',c:'bebidas',n:'Refrigerante',d:'Copo de 400 ml com gelo, vários sabores.',p:7,img:'refri'},
-    {id:'d2',c:'bebidas',n:'Limonada da casa',img:'refri',alt:'Copo de limonada gelada com gelo e hortelã',d:'Limão, hortelã e gengibre. 400 ml.',p:12},
-    {id:'d3',c:'bebidas',n:'Chá gelado',img:'refri',alt:'Copo de chá gelado com gelo e limão',d:'Pêssego ou limão. 400 ml.',p:10},
+    {id:'d2',c:'bebidas',n:'Limonada da casa',img:'https://images.pexels.com/photos/16976656/pexels-photo-16976656/free-photo-of-lime-lemonade-with-ice.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Copo de limonada gelada com gelo e hortelã',d:'Limão, hortelã e gengibre. 400 ml.',p:12},
+    {id:'d3',c:'bebidas',n:'Chá gelado',img:'https://images.pexels.com/photos/34517059/pexels-photo-34517059/free-photo-of-refreshing-iced-tea-with-lemon-slices.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Copo de chá gelado com gelo e limão',d:'Pêssego ou limão. 400 ml.',p:10},
     {id:'s1',c:'sobremesas',n:'Milkshake de chocolate',d:'Chantilly, calda de chocolate e cacau. 400 ml.',p:21,img:'shake'},
-    {id:'s2',c:'sobremesas',n:'Brownie com sorvete',img:'shake',alt:'Brownie quente com sorvete e calda de chocolate',d:'Brownie quente, sorvete de creme e calda de chocolate.',p:18}
+    {id:'s2',c:'sobremesas',n:'Brownie com sorvete',img:'https://images.pexels.com/photos/27359379/pexels-photo-27359379/free-photo-of-a-person-pouring-chocolate-sauce-over-a-dessert.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Brownie quente com sorvete e calda de chocolate',d:'Brownie quente, sorvete de creme e calda de chocolate.',p:18}
   ];
   const COMBOS=[
-    {id:'c1',n:'Combo Smash',d:'Smash Duplo, fritas da casa e refrigerante.',p:49,sep:59,img:'combo'},
-    {id:'c2',n:'Combo Brasa',d:'Brasa Bacon, fritas da casa e limonada da casa.',p:54,sep:66,img:'combo'},
-    {id:'c3',n:'Combo Clássico',d:'Miolo Clássico, fritas da casa e chá gelado.',p:58,sep:68,img:'combo'}
+    {id:'c1',n:'Combo Smash',d:'Smash Duplo, fritas da casa e refrigerante.',p:49,sep:59,img:'https://images.pexels.com/photos/14701528/pexels-photo-14701528.jpeg?auto=compress&cs=tinysrgb&w=900'},
+    {id:'c2',n:'Combo Brasa',d:'Brasa Bacon, fritas da casa e limonada da casa.',p:54,sep:66,img:'https://images.pexels.com/photos/11519274/pexels-photo-11519274.jpeg?auto=compress&cs=tinysrgb&w=900'},
+    {id:'c3',n:'Combo Clássico',d:'Miolo Clássico, fritas da casa e chá gelado.',p:58,sep:68,img:'https://images.pexels.com/photos/14773004/pexels-photo-14773004.jpeg?auto=compress&cs=tinysrgb&w=900'}
   ];
   const OPTS=[
     {k:'cheese',n:'Queijo',p:4,on:true},{k:'patty2',n:'Blend extra 150 g',p:12},{k:'tomato',n:'Tomate',p:3,on:true},
@@ -233,7 +233,7 @@ estilo2.textContent='.bm-modo-seletor{position:fixed;top:52px;left:50%;transform
 d.head.appendChild(estilo2);
 const emPainel=params2.has('painel')||params2.has('admin')||location.hash==='#painel'||location.hash==='#admin';
 if(!emPainel){const seletor=d.createElement('nav');seletor.className='bm-modo-seletor';seletor.setAttribute('aria-label','Modo da demonstração');seletor.innerHTML='<a href="?modo=delivery" class="'+(ehEstab?'':'ativo')+'">Delivery</a><a href="?mesa=05" class="'+(ehEstab?'ativo':'')+'">Estabelecimento</a>';d.body.appendChild(seletor)}
-function fotoItem(it){return IMG+(it.img||'bacon')+'.webp'}
+function fotoItem(it){var f=it.img||'bacon';return f.indexOf('http')===0?f:IMG+f+'.webp'}
 function totalComanda(){return Object.entries(cart).reduce(function(s,par){const it=find(par[0]);return s+(it?it.p*par[1]:0)},0)}
 function qtdComanda(){return Object.values(cart).reduce(function(s,n){return s+n},0)}
 function atualizarComandaBtn(){d.querySelectorAll('[data-abrir-comanda]').forEach(function(b){b.textContent='Comanda • '+qtdComanda()+' itens • '+K.brl(totalComanda())})}

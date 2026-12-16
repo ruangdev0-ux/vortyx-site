@@ -193,7 +193,7 @@
   /* ---------- cabeçalho ---------- */
   const hdr=d.getElementById('hdr');const onS=()=>hdr.classList.toggle('scrolled',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
   sync();
-/* Modo mesa (previa) */
+/* Modo mesa (previa) */ try{
 const mesaLabel=MESA?MESA.padStart(2,'0'):'';
 function lerLocal(chave,padrao){try{const v=JSON.parse(localStorage.getItem(chave));return v==null?padrao:v}catch(e){return padrao}}
 function salvarLocal(chave,valor){try{localStorage.setItem(chave,JSON.stringify(valor))}catch(e){}}
@@ -216,5 +216,5 @@ function abrirAdmin(){fecharPainel();const wrap=d.createElement('section');wrap.
 const paramsMesa=new URLSearchParams(location.search);
 function rotaMesa(){if(paramsMesa.has('painel')||location.hash==='#painel')abrirPainel();else if(paramsMesa.has('admin')||location.hash==='#admin')abrirAdmin()}
 rotaMesa();window.addEventListener('hashchange',rotaMesa);
-/* fim-painel */ /* */ /* (previa) */
+}catch(e){console.error(e)} /* fim-painel */ /* */ /* (previa) */
 })();
